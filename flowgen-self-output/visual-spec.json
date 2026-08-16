@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "title": "python repo - 10 components",
+  "layout": "split",
+  "arena": {
+    "width": 64,
+    "height": 64
+  },
+  "theme": {
+    "background": [
+      8,
+      8,
+      14
+    ],
+    "accent_hue": 314,
+    "scale": 4
+  },
+  "entities": [
+    {
+      "id": "e0",
+      "name": "experiments",
+      "kind": "directory",
+      "actions": [
+        "TRACE",
+        "SPLIT",
+        "INC",
+        "WRITE",
+        "TURN+",
+        "HALT"
+      ]
+    },
+    {
+      "id": "e1",
+      "name": "flowgen",
+      "kind": "directory",
+      "actions": [
+        "TRACE",
+        "SPLIT",
+        "INC",
+        "WRITE",
+        "TURN-",
+        "HALT"
+      ]
+    },
+    {
+      "id": "e2",
+      "name": "flowgen-flow-output",
+      "kind": "directory",
+      "actions": [
+        "TRACE",
+        "SPLIT",
+        "INC",
+        "WRITE",
+        "TURN+",
+        "HALT"
+      ]
+    },
+    {
+      "id": "e3",
+      "name": "flowgen-self-output",
+      "kind": "directory",
+      "actions": [
+        "TRACE",
+        "SPLIT",
+        "INC",
+        "WRITE",
+        "TURN-",
+        "HALT"
+      ]
+    },
+    {
+      "id": "e4",
+      "name": "flowgen.egg-info",
+      "kind": "directory",
+      "actions": [
+        "TRACE",
+        "SPLIT",
+        "INC",
+        "WRITE",
+        "TURN+",
+        "HALT"
+      ]
+    },
+    {
+      "id": "e5",
+      "name": "tests",
+      "kind": "directory",
+      "actions": [
+        "TRACE",
+        "SPLIT",
+        "INC",
+        "WRITE",
+        "TURN-",
+        "HALT"
+      ]
+    },
+    {
+      "id": "e6",
+      "name": ".gitignore",
+      "kind": "file",
+      "actions": [
+        "TRACE",
+        "INC",
+        "WRITE",
+        "TURN+",
+        "HALT"
+      ]
+    },
+    {
+      "id": "e7",
+      "name": "LICENSE",
+      "kind": "file",
+      "actions": [
+        "TRACE",
+        "INC",
+        "WRITE",
+        "TURN-",
+        "HALT"
+      ]
+    },
+    {
+      "id": "e8",
+      "name": "pyproject.toml",
+      "kind": "file",
+      "actions": [
+        "TRACE",
+        "INC",
+        "WRITE",
+        "TURN+",
+        "HALT"
+      ]
+    },
+    {
+      "id": "e9",
+      "name": "README.md",
+      "kind": "file",
+      "actions": [
+        "TRACE",
+        "INC",
+        "WRITE",
+        "TURN-",
+        "HALT"
+      ]
+    }
+  ]
+}

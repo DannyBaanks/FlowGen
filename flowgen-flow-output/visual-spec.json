@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "title": "python repo - 12 components",
+  "layout": "split",
+  "arena": {
+    "width": 64,
+    "height": 64
+  },
+  "theme": {
+    "background": [
+      8,
+      8,
+      14
+    ],
+    "accent_hue": 314,
+    "scale": 4
+  },
+  "entities": [
+    {
+      "id": "e0",
+      "name": "docs",
+      "kind": "directory",
+      "actions": [
+        "TRACE",
+        "SPLIT",
+        "INC",
+        "WRITE",
+        "TURN+",
+        "HALT"
+      ]
+    },
+    {
+      "id": "e1",
+      "name": "examples",
+      "kind": "directory",
+      "actions": [
+        "TRACE",
+        "SPLIT",
+        "INC",
+        "WRITE",
+        "TURN-",
+        "HALT"
+      ]
+    },
+    {
+      "id": "e2",
+      "name": "flow",
+      "kind": "directory",
+      "actions": [
+        "TRACE",
+        "SPLIT",
+        "INC",
+        "WRITE",
+        "TURN+",
+        "HALT"
+      ]
+    },
+    {
+      "id": "e3",
+      "name": "flow.egg-info",
+      "kind": "directory",
+      "actions": [
+        "TRACE",
+        "SPLIT",
+        "INC",
+        "WRITE",
+        "TURN-",
+        "HALT"
+      ]
+    },
+    {
+      "id": "e4",
+      "name": "tests",
+      "kind": "directory",
+      "actions": [
+        "TRACE",
+        "SPLIT",
+        "INC",
+        "WRITE",
+        "TURN+",
+        "HALT"
+      ]
+    },
+    {
+      "id": "e5",
+      "name": ".gitignore",
+      "kind": "file",
+      "actions": [
+        "TRACE",
+        "INC",
+        "WRITE",
+        "TURN-",
+        "HALT"
+      ]
+    },
+    {
+      "id": "e6",
+      "name": "LICENSE",
+      "kind": "file",
+      "actions": [
+        "TRACE",
+        "INC",
+        "WRITE",
+        "TURN+",
+        "HALT"
+      ]
+    },
+    {
+      "id": "e7",
+      "name": "pyproject.toml",
+      "kind": "file",
+      "actions": [
+        "TRACE",
+        "INC",
+        "WRITE",
+        "TURN-",
+        "HALT"
+      ]
+    },
+    {
+      "id": "e8",
+      "name": "README.md",
+      "kind": "file",
+      "actions": [
+        "TRACE",
+        "INC",
+        "WRITE",
+        "TURN+",
+        "HALT"
+      ]
+    },
+    {
+      "id": "e9",
+      "name": "trace_replay.json",
+      "kind": "file",
+      "actions": [
+        "TRACE",
+        "INC",
+        "WRITE",
+        "TURN-",
+        "HALT"
+      ]
+    },
+    {
+      "id": "e10",
+      "name": "trace_test.json",
+      "kind": "file",
+      "actions": [
+        "TRACE",
+        "INC",
+        "WRITE",
+        "TURN+",
+        "HALT"
+      ]
+    },
+    {
+      "id": "e11",
+      "name": "trace_test.json.replay.json",
+      "kind": "file",
+      "actions": [
+        "TRACE",
+        "INC",
+        "WRITE",
+        "TURN-",
+        "HALT"
+      ]
+    }
+  ]
+}

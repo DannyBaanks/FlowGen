@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "FlowGen — Experiment layer on top of FLOW: generative programs, rendering, LLM integration (future)"
 requires-python = ">=3.10"
 dependencies = [
-    "flow @ file:///C:/Development/ISyCo Git/FLOW",
+    "flow",
 ]
 
 [project.scripts]

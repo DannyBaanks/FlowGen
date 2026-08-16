@@ -1,5 +1,7 @@
 # FlowGen
 
+![FlowGen visualizing FLOW](flowgen-flow.gif)
+
 **FlowGen** — capa experimental encima de **FLOW** (Image-as-Vector-Field Esolang).
 
 Pipeline M0: escanea un repositorio (solo lectura, con evidencia) → genera un
@@ -80,3 +82,11 @@ python -m pytest tests/ -v
 ## Licencia
 
 Dominio público / CC0. Mismo espíritu que FLOW.
+
+---
+
+### Meta: FlowGen visualizando a sí mismo
+
+![FlowGen self-visualizing](flowgen-self.gif)
+
+*Generado con `flowgen visualize . --provider deterministic --seed 420`*
