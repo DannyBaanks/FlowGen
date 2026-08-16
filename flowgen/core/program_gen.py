@@ -10,13 +10,11 @@ from __future__ import annotations
 import random
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Optional
-
-import numpy as np
-from PIL import Image
 
 import flow.core as flow_core
 import flow.runtime as flow_runtime
+import numpy as np
+from PIL import Image
 
 
 @dataclass
@@ -24,7 +22,7 @@ class GenConfig:
     """Configuración para generadores de programas."""
     width: int = 64
     height: int = 64
-    seed: Optional[int] = None
+    seed: int | None = None
 
     def __post_init__(self):
         if self.seed is not None:
@@ -182,7 +180,6 @@ def generate_and_run(gen_type: str, output_dir: Path, seed: int = 42) -> dict:
 
 
 if __name__ == "__main__":
-    import sys
     from pathlib import Path
 
     out = Path("experiments/generated")

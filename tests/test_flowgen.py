@@ -1,9 +1,10 @@
 """Tests para FlowGen."""
 from __future__ import annotations
 
+import sys
 import tempfile
 from pathlib import Path
-import sys
+
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from flowgen.core.program_gen import generate_and_run, make_hello_program, make_spiral_program

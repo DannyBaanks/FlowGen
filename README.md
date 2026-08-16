@@ -1,56 +1,69 @@
 # FlowGen
 
-**FlowGen** — Capa experimental encima de **FLOW** (Image-as-Vector-Field Esolang).
+**FlowGen** — capa experimental encima de **FLOW** (Image-as-Vector-Field Esolang).
 
-Genera programas FLOW (PNG), los ejecuta vía runtime FLOW, y produce artifacts
-deterministas: `ExecutionTrace` (JSON), imágenes, futuros GIFs.
-
-## Arquitectura
+Pipeline M0: escanea un repositorio (solo lectura, con evidencia) → genera un
+`VisualSpec` validado → lo compila a un programa FLOW (PNG) → lo ejecuta en la
+VM REAL de FLOW → produce `ExecutionTrace` + preview + GIF animado.
 
 ```
-FLOW core (VM + runtime + trace + CLI)
-        ↑ usa como librería
-FlowGen    (generadores, experimentos, futuros renderers/GIFs, LLM adapter futuro)
+repo (solo lectura)
+    ↓ scan (evidencia, nunca ejecuta código)
+RepoModel
+    ↓ provider (determinista; LLM = stub M1+)
+VisualSpec (schema validado, nunca texto libre al renderer)
+    ↓ compile
+program.flow (PNG — el programa ES la imagen)
+    ↓ ejecución REAL
+execution.trace.json
+    ↓ renderers FLOW (consumen SOLO el trace)
+preview.png + session.gif
 ```
 
-FlowGen **NO modifica FLOW**. Usa FLOW como dependencia (`pip install flow`).
+FlowGen **NO modifica FLOW**: lo usa como librería.
 
 ## Instalación
 
 ```bash
-# Requiere FLOW instalado primero
 pip install -e ../FLOW
 pip install -e .
 ```
 
-## Uso
+## CLI
 
-```python
-from flowgen.core.program_gen import generate_and_run
-from pathlib import Path
+```bash
+# Escanear un repo (solo lectura) -> modelo JSON
+flowgen scan <repo> --output model.json
 
-# Generar programa espiral (vórtice con SPLIT)
-res = generate_and_run("spiral", Path("experiments/generated/spiral"), seed=42)
-print(f"Programa: {res['program']}")
-print(f"Trace: {res['trace']}")
+# Pipeline completo
+flowgen visualize <repo> --output flowgen-output --provider deterministic --seed 42
 
-# Generar hello_flow
-res = generate_and_run("hello", Path("experiments/generated/hello"), seed=42)
+# Validar un VisualSpec
+flowgen validate spec.json
 ```
 
-## Generadores incluidos
+## Outputs de `visualize`
 
-| Tipo | Descripción |
-|------|-------------|
-| `spiral` | 8 partículas en vórtice con SPLIT + TRACE (estilo `vortex.png`) |
-| `hello` | Partícula fluye derecha → INC×5 → WRITE → HALT |
+| Archivo | Contenido |
+|---------|-----------|
+| `visual-spec.json` | Spec validado (schema v1) |
+| `program.flow` | Programa FLOW (bytes PNG) |
+| `execution.trace.json` | ExecutionTrace de la VM real |
+| `preview.png` | Render estático |
+| `session.gif` | GIF animado (frames = eventos reales) |
+| `manifest.json` | Rutas + metadata + modelo del repo |
 
-## Outputs
+## Determinismo
 
-Cada ejecución produce:
-- `program.png` — programa FLOW (imagen PNG, el programa ES la imagen)
-- `trace.json` — `ExecutionTrace` determinista (metadata, ticks, eventos)
-- Metadata en retorno: seed, tipo, trace_metadata
+Mismo repo + mismo seed ⇒ mismos artifacts (programa byte a byte, trace
+semánticamente idéntico). El spec NO depende del seed (solo RAND lo usa).
+
+## Providers
+
+| Provider | Estado |
+|----------|--------|
+| `deterministic` | Deriva el spec de la evidencia del scan (lenguajes, componentes, imports, entrypoints) |
+| `llm` | Stub — `NotImplementedError` en M0. Siempre pasará por `validate_spec` |
 
 ## Tests
 
@@ -58,12 +71,11 @@ Cada ejecución produce:
 python -m pytest tests/ -v
 ```
 
-## Roadmap (M2+)
-
-- Renderers: `render/image.py` (PNG final), `render/gif.py` (GIF animado desde trace)
-- Split-screen renderer (metadata panel + motion panel)
-- LLM adapter (program synthesis via natural language → FLOW PNG)
-- ASCII renderer (terminal-style GIFs)
+- scan: solo lectura, evidencia, ignorar VCS/caches, lenguajes, imports
+- spec: validación de schema (layout/acciones/colores/arena), providers
+- pipeline: artifacts completos, programa PNG, trace real ordenado, GIF >= 2
+  frames, determinismo (mismo seed), independencia del spec del seed
+- cli: scan / visualize / validate
 
 ## Licencia
 
