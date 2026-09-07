@@ -1,6 +1,6 @@
 # FlowGen
 
-![FlowGen visualizing FLOW](flowgen-flow.gif)
+![FlowGen visualizando FLOW](flowgen-flow.gif)
 
 **FlowGen** — capa experimental encima de **FLOW** (Image-as-Vector-Field Esolang).
 
